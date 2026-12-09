@@ -1094,21 +1094,16 @@ svg.fill path {
 /* ---------- Projects: briq ---------- */
 
 .briq {
-	--briq-bg: #141110;
-	--briq-brick: #1d1916;
+	--briq-ink: #1c2b4a;
+	--briq-muted: #5d6a85;
 	--briq-orange: #f06a3c;
-	--briq-cream: #f3eee8;
-	--briq-muted: #a39b91;
-	--briq-line: rgba(243, 238, 232, 0.1);
-	--briq-green: #4fb47e;
-	--briq-blue: #6b86f5;
-	--briq-purple: #b48cf0;
+	--briq-line: rgba(28, 43, 74, 0.1);
 	position: relative;
 	overflow: hidden;
 	border-radius: 24px;
-	border: 1px solid var(--briq-line);
-	background: var(--briq-bg);
-	color: var(--briq-cream);
+	border: 1px solid rgba(255, 255, 255, 0.6);
+	background: linear-gradient(120deg, #f6d9cd 0%, #e9d6dc 45%, #d5d9f3 100%);
+	color: var(--briq-ink);
 	font-family: 'Instrument Sans', var(--font-body);
 	box-shadow: 0 40px 80px -40px rgba(240, 106, 60, 0.35);
 }
@@ -1116,10 +1111,9 @@ svg.fill path {
 .briq-wall {
 	position: absolute;
 	inset: 0;
-	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='104' height='104'%3E%3Cg fill='%231d1916'%3E%3Crect x='2' y='2' width='100' height='46' rx='3'/%3E%3Crect x='-50' y='54' width='100' height='46' rx='3'/%3E%3Crect x='54' y='54' width='100' height='46' rx='3'/%3E%3C/g%3E%3C/svg%3E");
-	background-size: 104px 104px;
-	mask-image: linear-gradient(100deg, transparent 20%, #000 70%);
-	-webkit-mask-image: linear-gradient(100deg, transparent 20%, #000 70%);
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='104' height='52'%3E%3Cg fill='%23e58f87' fill-opacity='.45'%3E%3Crect x='2' y='2' width='48' height='22' rx='2'/%3E%3Crect x='54' y='2' width='48' height='22' rx='2'/%3E%3Crect x='-24' y='28' width='48' height='22' rx='2'/%3E%3Crect x='28' y='28' width='48' height='22' rx='2'/%3E%3Crect x='80' y='28' width='48' height='22' rx='2'/%3E%3C/g%3E%3C/svg%3E");
+	mask-image: linear-gradient(100deg, transparent 45%, #000 95%);
+	-webkit-mask-image: linear-gradient(100deg, transparent 45%, #000 95%);
 	pointer-events: none;
 }
 
@@ -1129,19 +1123,36 @@ svg.fill path {
 
 .briq-main {
 	display: grid;
-	gap: 32px;
-	padding: 32px 24px 8px;
+	gap: 24px;
+	padding: 24px 16px 0;
+}
+
+.briq-copy,
+.briq-console,
+.briq-specs,
+.briq-features li {
+	background: rgba(255, 255, 255, 0.82);
+	border: 1px solid rgba(255, 255, 255, 0.9);
+	box-shadow: 0 10px 30px -18px rgba(28, 43, 74, 0.35);
+	backdrop-filter: blur(6px);
+	-webkit-backdrop-filter: blur(6px);
+}
+
+.briq-copy {
+	padding: 32px 24px;
+	border-radius: 20px;
 }
 
 .briq-brand {
 	display: flex;
 	align-items: center;
-	gap: 12px;
+	gap: 10px;
+	margin-bottom: 28px;
 }
 
 .briq-mark {
-	width: 36px;
-	height: 36px;
+	width: 24px;
+	height: 24px;
 }
 
 .briq-mark rect {
@@ -1150,54 +1161,47 @@ svg.fill path {
 }
 
 .briq-wordmark {
-	font-family: 'Bricolage Grotesque', var(--font-display);
-	font-size: 34px;
-	font-weight: 700;
-	letter-spacing: -0.03em;
-	line-height: 1;
+	font-size: 22px;
+	font-weight: 600;
+	letter-spacing: -0.02em;
 }
 
 .briq-live {
 	display: inline-flex;
 	align-items: center;
-	gap: 7px;
-	margin-left: 4px;
+	gap: 6px;
 	padding: 3px 10px;
 	border-radius: 999px;
-	border: 1px solid rgba(240, 106, 60, 0.4);
-	background: rgba(240, 106, 60, 0.1);
-	color: var(--briq-orange);
+	background: rgba(79, 180, 126, 0.16);
+	color: #1f7a4d;
 	font-family: 'IBM Plex Mono', var(--font-mono);
-	font-size: 12px;
+	font-size: 11px;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
 }
 
-.briq-live .dot {
-	background: var(--briq-orange);
-	box-shadow: none;
-	animation: none;
-}
-
-.briq-eyebrow {
-	margin-top: 28px;
-	font-family: 'IBM Plex Mono', var(--font-mono);
-	font-size: 13px;
-	color: var(--briq-muted);
+.briq-live .dot,
+.briq-pill .dot {
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: #2f9e68;
 }
 
 .briq-title {
-	margin-top: 12px;
+	margin: 0;
 	font-family: 'Bricolage Grotesque', var(--font-display);
-	font-size: clamp(36px, 5vw, 56px);
+	font-size: clamp(34px, 5vw, 52px);
 	font-weight: 700;
+	line-height: 1.02;
 	letter-spacing: -0.035em;
-	line-height: 1;
-	color: var(--briq-cream);
 }
 
 .briq-lead {
-	margin-top: 18px;
-	max-width: 440px;
+	margin: 18px 0 0;
+	max-width: 36ch;
 	font-size: 18px;
+	line-height: 1.55;
 	color: var(--briq-muted);
 }
 
@@ -1216,7 +1220,7 @@ svg.fill path {
 	padding: 0 20px;
 	border-radius: 8px;
 	background: var(--briq-orange);
-	color: #1a0e08;
+	color: #fff;
 	font-weight: 600;
 	font-size: 15px;
 	transition: transform 0.2s var(--ease), background 0.2s;
@@ -1225,233 +1229,243 @@ svg.fill path {
 .briq-btn svg {
 	width: 18px;
 	height: 18px;
-	transition: transform 0.2s var(--ease);
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
 }
 
 .briq-btn:hover {
-	background: #ff7d4f;
+	background: #e25b2d;
 	transform: translateY(-1px);
 }
 
-.briq-btn:hover svg {
-	transform: translateX(3px);
-}
-
 .briq-btn-ghost {
-	background: transparent;
-	color: var(--briq-cream);
-	border: 1px solid rgba(243, 238, 232, 0.22);
+	background: #f6f1e7;
+	color: var(--briq-ink);
+	border: 1px solid var(--briq-line);
 }
 
 .briq-btn-ghost:hover {
-	background: rgba(243, 238, 232, 0.06);
+	background: #fff;
 }
 
-.briq-note {
-	margin-top: 16px;
-	font-family: 'IBM Plex Mono', var(--font-mono);
-	font-size: 12px;
-	color: var(--briq-muted);
+.briq-credit {
+	display: inline-flex;
+	align-items: center;
+	gap: 14px;
+	margin: 24px 0 0;
+	padding-right: 18px;
+	border: 1px solid var(--briq-line);
+	border-radius: 10px;
+	background: #fff;
+	overflow: hidden;
+	font-size: 14px;
+	font-weight: 500;
 }
 
-/* Diagram: an agent wired to the services it started */
+.briq-credit strong {
+	align-self: stretch;
+	display: flex;
+	align-items: center;
+	padding: 0 14px;
+	background: #e2b45d;
+	font-family: 'Bricolage Grotesque', var(--font-display);
+	font-size: 26px;
+	letter-spacing: -0.03em;
+}
+
+.briq-credit {
+	padding-block: 0;
+	min-height: 52px;
+}
+
+/* Console */
 
 .briq-visual {
 	display: flex;
+}
+
+.briq-console {
+	display: flex;
 	flex-direction: column;
-	align-items: center;
-	gap: 16px;
-}
-
-.briq-diagram {
 	width: 100%;
-	max-width: 460px;
-	overflow: visible;
+	border-radius: 20px;
+	overflow: hidden;
 }
 
-.briq-diagram rect {
-	fill: var(--briq-orange);
-	stroke: none;
-}
-
-.briq-diagram .briq-eye {
-	fill: var(--briq-bg);
-}
-
-.briq-diagram .briq-green {
-	fill: var(--briq-green);
-}
-
-.briq-diagram .briq-blue {
-	fill: var(--briq-blue);
-}
-
-.briq-diagram .briq-purple {
-	fill: var(--briq-purple);
-}
-
-.briq-diagram svg path {
-	fill: var(--briq-bg);
-	stroke: none;
-}
-
-.briq-diagram .briq-link {
-	fill: none;
-	stroke-width: 3;
-	stroke-linecap: round;
-	stroke-dasharray: 0 9;
-	animation: briq-flow 1s linear infinite;
-}
-
-.briq-link-green {
-	stroke: var(--briq-green);
-}
-
-.briq-link-blue {
-	stroke: var(--briq-blue);
-}
-
-.briq-link-purple {
-	stroke: var(--briq-purple);
-}
-
-@keyframes briq-flow {
-	to {
-		stroke-dashoffset: -18;
-	}
-}
-
-.briq-tag {
-	font-family: 'IBM Plex Mono', var(--font-mono);
-	font-size: 12px;
-	fill: var(--briq-muted);
-}
-
-.briq-node {
-	transform-box: fill-box;
-	transform-origin: center;
-}
-
-.js .briq .briq-node,
-.js .briq .briq-link,
-.js .briq .briq-tag {
-	opacity: 0;
-	transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
-}
-
-.js .briq .briq-node {
-	transform: scale(0.7);
-}
-
-.js .briq.is-visible .briq-node,
-.js .briq.is-visible .briq-link,
-.js .briq.is-visible .briq-tag {
-	opacity: 1;
-	transform: none;
-}
-
-.js .briq.is-visible .briq-node-agent {
-	transition-delay: 0.3s;
-}
-
-.js .briq.is-visible .briq-link {
-	transition-delay: 0.7s;
-}
-
-.js .briq.is-visible .briq-node-1 {
-	transition-delay: 0.9s;
-}
-
-.js .briq.is-visible .briq-node-2 {
-	transition-delay: 1.05s;
-}
-
-.js .briq.is-visible .briq-node-3 {
-	transition-delay: 1.2s;
-}
-
-.js .briq.is-visible .briq-node-4,
-.js .briq.is-visible .briq-tag {
-	transition-delay: 1.35s;
-}
-
-.briq-ticker {
-	position: relative;
-	height: 32px;
-	min-width: 290px;
-	font-family: 'IBM Plex Mono', var(--font-mono);
-	font-size: 12px;
-	color: var(--briq-cream);
-}
-
-.briq-ticker span {
-	position: absolute;
-	inset: 0;
+.briq-console-bar {
 	display: flex;
 	align-items: center;
-	justify-content: center;
-	padding: 0 14px;
-	border-radius: 8px;
+	gap: 12px;
+	padding: 14px 18px;
+	border-bottom: 1px solid var(--briq-line);
+	font-family: 'IBM Plex Mono', var(--font-mono);
+	font-size: 12px;
+	font-weight: 500;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+
+.briq-dots {
+	display: inline-flex;
+	gap: 5px;
+}
+
+.briq-dots i {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: #c6ccd8;
+}
+
+.briq-pill {
+	margin-left: auto;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 3px 10px;
+	border-radius: 999px;
+	border: 1px solid rgba(47, 158, 104, 0.35);
+	background: rgba(47, 158, 104, 0.1);
+	color: #1f7a4d;
+	text-transform: none;
+	letter-spacing: 0;
+	font-size: 11px;
+}
+
+.briq-term {
+	flex: 1;
+	margin: 16px 18px;
+	padding: 16px;
+	border-radius: 12px;
+	background: #0f1b26;
+	color: #d8e2ee;
+	font-family: 'IBM Plex Mono', var(--font-mono);
+	font-size: 12px;
+	line-height: 1.75;
+	overflow-x: auto;
+	white-space: pre;
+}
+
+.briq-term .p {
+	color: var(--briq-orange);
+}
+
+.briq-term .ok {
+	color: #8fa4b8;
+}
+
+.briq-term .caret {
+	background: #d8e2ee;
+}
+
+.briq-stack {
+	margin: 0 18px 16px;
 	border: 1px solid var(--briq-line);
-	background: rgba(20, 17, 16, 0.85);
-	white-space: nowrap;
-	opacity: 0;
-	animation: briq-tick 9s infinite;
+	border-radius: 12px;
+	background: #fff;
+	font-size: 13px;
 }
 
-.briq-ticker span:nth-child(2) {
-	animation-delay: 3s;
+.briq-stack-head,
+.briq-stack-row {
+	display: grid;
+	grid-template-columns: 1fr auto auto;
+	gap: 16px;
+	align-items: center;
+	padding: 10px 14px;
 }
 
-.briq-ticker span:nth-child(3) {
-	animation-delay: 6s;
+.briq-stack-head {
+	display: flex;
+	justify-content: space-between;
+	font-family: 'IBM Plex Mono', var(--font-mono);
+	font-size: 11px;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: var(--briq-muted);
 }
 
-@keyframes briq-tick {
-	0% {
-		opacity: 0;
-	}
-	3%,
-	30% {
-		opacity: 1;
-	}
-	33%,
-	100% {
-		opacity: 0;
-	}
+.briq-stack-row {
+	border-top: 1px solid var(--briq-line);
 }
+
+.briq-stack-row span {
+	font-family: 'IBM Plex Mono', var(--font-mono);
+	font-size: 11px;
+	color: var(--briq-muted);
+}
+
+.briq-stack-row em {
+	font-style: normal;
+	padding: 2px 8px;
+	border-radius: 4px;
+	background: rgba(47, 158, 104, 0.14);
+	color: #1f7a4d;
+	font-family: 'IBM Plex Mono', var(--font-mono);
+	font-size: 11px;
+}
+
+.briq-console-foot {
+	display: flex;
+	justify-content: space-between;
+	padding: 12px 18px;
+	border-top: 1px solid var(--briq-line);
+	font-family: 'IBM Plex Mono', var(--font-mono);
+	font-size: 11px;
+	color: var(--briq-muted);
+}
+
+/* Specs strip */
+
+.briq-specs {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 16px;
+	margin: 24px 16px 0;
+	padding: 20px;
+	list-style: none;
+	border-radius: 20px;
+}
+
+.briq-specs strong {
+	display: block;
+	font-size: 16px;
+	font-weight: 600;
+}
+
+.briq-specs span {
+	font-size: 13px;
+	color: var(--briq-muted);
+}
+
+/* Features */
 
 .briq-features {
 	display: grid;
-	gap: 1px;
-	margin: 32px 0 0;
-	background: var(--briq-line);
-	border-top: 1px solid var(--briq-line);
+	gap: 16px;
+	margin: 16px 16px 0;
+	padding: 0;
+	list-style: none;
 }
 
 .briq-features li {
 	padding: 24px;
-	background: var(--briq-bg);
-}
-
-.briq-key {
-	display: inline-block;
-	font-family: 'IBM Plex Mono', var(--font-mono);
-	font-size: 12px;
-	color: var(--briq-orange);
+	border-radius: 20px;
 }
 
 .briq-features strong {
 	display: block;
-	margin-top: 8px;
+	margin-bottom: 8px;
 	font-family: 'Bricolage Grotesque', var(--font-display);
 	font-size: 19px;
-	font-weight: 600;
 	letter-spacing: -0.02em;
 }
 
 .briq-features p {
-	margin-top: 6px;
+	margin: 0;
 	font-size: 14.5px;
 	color: var(--briq-muted);
 }
@@ -1460,8 +1474,7 @@ svg.fill path {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 8px 24px;
-	padding: 16px 24px;
-	border-top: 1px solid var(--briq-line);
+	padding: 20px 24px;
 	font-family: 'IBM Plex Mono', var(--font-mono);
 	font-size: 12px;
 	color: var(--briq-muted);
@@ -1479,21 +1492,33 @@ svg.fill path {
 	.briq-features {
 		grid-template-columns: repeat(2, 1fr);
 	}
+	.briq-specs {
+		grid-template-columns: repeat(3, 1fr);
+	}
 }
 
 @media (min-width: 960px) {
 	.briq-main {
-		grid-template-columns: 1fr 1fr;
-		align-items: center;
-		padding: 48px 48px 16px;
+		grid-template-columns: 1fr 1.05fr;
+		padding: 32px 32px 0;
+	}
+	.briq-copy {
+		padding: 48px 40px;
+	}
+	.briq-specs {
+		grid-template-columns: repeat(6, 1fr);
+		margin: 24px 32px 0;
 	}
 	.briq-features {
 		grid-template-columns: repeat(4, 1fr);
+		margin: 16px 32px 0;
 	}
 	.briq-foot {
-		padding: 16px 48px;
+		padding: 20px 40px;
 	}
 }
+
+/* ---------- Projects: ci-router ---------- */
 
 .cir {
 	display: grid;
@@ -1551,11 +1576,6 @@ svg.fill path {
 .cir-btn svg {
 	width: 18px;
 	height: 18px;
-	fill: none;
-	stroke: currentColor;
-	stroke-width: 2;
-	stroke-linecap: round;
-	stroke-linejoin: round;
 }
 
 .cir-btn:hover {
@@ -1752,23 +1772,7 @@ svg.fill path {
 	}
 	.dot,
 	.caret,
-	.briq-link {
-		animation: none !important;
-	}
 	.logo * {
 		animation-play-state: paused !important;
-	}
-	.briq-ticker span {
-		animation: none;
-	}
-	.briq-ticker span:first-child {
-		opacity: 1;
-	}
-	.js .briq .briq-node,
-	.js .briq .briq-link,
-	.js .briq .briq-tag {
-		opacity: 1;
-		transform: none;
-		transition: none;
 	}
 }
