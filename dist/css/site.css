@@ -1217,7 +1217,7 @@ svg.fill path {
 .briq-title {
 	margin: 0;
 	font-family: 'Briq Bricolage', 'Bricolage Grotesque', var(--font-display);
-	font-size: clamp(38px, 4.2vw, 56px);
+	font-size: clamp(28px, 3.3vw, 46px);
 	font-weight: 500;
 	line-height: 1.03;
 	letter-spacing: -0.045em;
