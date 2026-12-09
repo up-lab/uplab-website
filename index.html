@@ -360,14 +360,14 @@
 							<div class="cir-copy">
 								<div class="cir-brand">
 									<svg class="cir-mark" viewBox="-240 -240 480 480" aria-hidden="true">
-										<circle cx="48.64" cy="-121.43" r="70.6" fill="#ffc632" />
-										<circle cx="81.08" cy="102.89" r="70.6" fill="#14bf72" />
-										<circle cx="-129.41" cy="18.82" r="70.6" fill="#ff5547" />
+										<circle cx="48.64" cy="-121.43" r="70.6" />
+										<circle cx="81.08" cy="102.89" r="70.6" />
+										<circle cx="-129.41" cy="18.82" r="70.6" />
 									</svg>
 									<span class="cir-wordmark"><b>ci</b> router</span>
 									<span class="cir-live"><span class="dot"></span> Live</span>
 								</div>
-								<h3 id="cir-title" class="cir-title">Route your CI jobs to faster, cheaper compute.</h3>
+								<h3 id="cir-title" class="cir-title">Route your CI jobs to faster, cheaper compute providers.</h3>
 								<p class="cir-lead">Change one line. Every job lands on the fastest or cheapest provider.</p>
 								<div class="cir-cta">
 									<a class="cir-btn" href="https://app.ci-router.com/dashboard" target="_blank" rel="noopener">
@@ -381,8 +381,11 @@
 							</div>
 
 							<div class="cir-visual" aria-hidden="true">
+								<span class="cir-orb cir-orb-y"></span>
+								<span class="cir-orb cir-orb-r"></span>
+								<span class="cir-orb cir-orb-g"></span>
 								<div class="cir-run">
-									<div class="cir-run-head"><span class="cir-gh">on: push</span></div>
+									<div class="cir-run-head"><span>on: push</span></div>
 									<ul class="cir-jobs">
 										<li><i></i><strong>typecheck</strong><span>Boat</span></li>
 										<li><i></i><strong>lint</strong><span>Celesto</span></li>
@@ -395,25 +398,74 @@
 						</div>
 
 						<ul class="cir-stats">
-							<li class="cir-stat-yellow">
-								<span class="cir-stat-k">1 line</span>
-								<strong>to switch</strong>
-								<p>Replace the runner label in your workflow. Nothing else changes.</p>
-							</li>
 							<li class="cir-stat-green">
-								<span class="cir-stat-k">up to 56×</span>
+								<span class="cir-stat-up">up to</span>
+								<span class="cir-stat-k">56×</span>
 								<strong>cheaper</strong>
-								<p>agents37 vs GitHub-hosted, 4 vCPU.</p>
+								<p>agents37 vs GitHub-hosted, 4 vCPU</p>
 							</li>
 							<li class="cir-stat-red">
-								<span class="cir-stat-k">up to 53%</span>
+								<span class="cir-stat-up">up to</span>
+								<span class="cir-stat-k">53%</span>
 								<strong>faster</strong>
-								<p>Munito vs GitHub-hosted, 4 vCPU.</p>
+								<p>Munito vs GitHub-hosted, 4 vCPU</p>
+							</li>
+						</ul>
+
+						<div class="cir-bench">
+							<header class="cir-bench-head">
+								<div>
+									<h4>Compare compute providers</h4>
+									<p>On 4 vCPU Linux GitHub Actions runners</p>
+								</div>
+								<a href="https://ci-router.com/benchmarks" target="_blank" rel="noopener">Full benchmark</a>
+							</header>
+							<div class="cir-bench-card">
+								<div class="cir-bench-top">
+									<h5>Cost per job</h5>
+									<span class="cir-seg"><b>Cost</b><span>Time</span></span>
+								</div>
+								<ol class="cir-rows">
+								<li><span class="cir-rank">01</span><strong>agents37</strong><em class="cir-via">Via CI Router</em><span class="cir-bar"><i style="--w:2%;--c:#4a90e2"></i></span><span class="cir-price">$0.0013</span><span class="cir-pill">56× cheaper</span></li>
+								<li><span class="cir-rank">02</span><strong>Orble</strong><em class="cir-via">Via CI Router</em><span class="cir-bar"><i style="--w:2%;--c:#d45aa8"></i></span><span class="cir-price">$0.0013</span><span class="cir-pill">55× cheaper</span></li>
+								<li><span class="cir-rank">03</span><strong>Munito</strong><em class="cir-via">Via CI Router</em><span class="cir-bar"><i style="--w:2%;--c:#a35ae0"></i></span><span class="cir-price">$0.0013</span><span class="cir-pill">53× cheaper</span></li>
+								<li><span class="cir-rank">04</span><strong>Boat</strong><em class="cir-via">Via CI Router</em><span class="cir-bar"><i style="--w:3%;--c:#b8683a"></i></span><span class="cir-price">$0.0017</span><span class="cir-pill">41× cheaper</span></li>
+								<li><span class="cir-rank">05</span><strong>Instabox</strong><em class="cir-via">Via CI Router</em><span class="cir-bar"><i style="--w:3%;--c:#c88a3a"></i></span><span class="cir-price">$0.0018</span><span class="cir-pill">39× cheaper</span></li>
+								<li><span class="cir-rank">06</span><strong>Styne</strong><em class="cir-via">Via CI Router</em><span class="cir-bar"><i style="--w:4%;--c:#2f9a5a"></i></span><span class="cir-price">$0.0028</span><span class="cir-pill">25× cheaper</span></li>
+								</ol>
+								<p class="cir-more"><span>View all providers</span></p>
+								<ol class="cir-rows cir-rows-ext">
+								<li><span class="cir-rank"></span><strong>Blacksmith</strong><em class="cir-via cir-ext">External</em><span class="cir-bar"><i style="--w:39%;--c:#4a9a56"></i></span><span class="cir-price">$0.0280</span><span class="cir-pill cir-pill-off"></span></li>
+								<li><span class="cir-rank"></span><strong>Namespace</strong><em class="cir-via cir-ext">External</em><span class="cir-bar"><i style="--w:50%;--c:#c4457f"></i></span><span class="cir-price">$0.0360</span><span class="cir-pill cir-pill-off"></span></li>
+								<li><span class="cir-rank"></span><strong>GitHub-hosted</strong><em class="cir-via cir-ext">External</em><span class="cir-bar"><i style="--w:100%;--c:#5b73b8"></i></span><span class="cir-price">$0.0720</span><span class="cir-pill cir-pill-off"></span></li>
+								</ol>
+							</div>
+						</div>
+
+						<ul class="cir-feats">
+							<li>
+								<h4>Cut compute spend automatically</h4>
+								<p>Run every job on the cheapest machine that keeps builds fast.</p>
+								<ul>
+									<li>Providers compete on every job.</li>
+									<li>Oversized jobs scale down safely.</li>
+									<li>Add <code>cheap</code> to put cost first.</li>
+								</ul>
+							</li>
+							<li>
+								<h4>Faster builds on every run</h4>
+								<p>Every run feeds back into the next placement.</p>
+								<ul>
+									<li>CPU-bound jobs scale up automatically.</li>
+									<li>Placement improves with every run.</li>
+									<li>Your workflow file stays untouched.</li>
+								</ul>
 							</li>
 						</ul>
 
 						<footer class="cir-foot">
 							<a href="https://ci-router.com" target="_blank" rel="noopener">ci-router.com</a>
+							<a href="https://ci-router.com/providers" target="_blank" rel="noopener">Providers</a>
 							<a href="https://ci-router.com/benchmarks" target="_blank" rel="noopener">Benchmarks</a>
 							<span>Built by Uplab</span>
 						</footer>
