@@ -359,12 +359,7 @@
 						<div class="cir-main">
 							<div class="cir-copy">
 								<div class="cir-brand">
-									<svg class="cir-mark" viewBox="-240 -240 480 480" aria-hidden="true">
-										<circle cx="48.64" cy="-121.43" r="70.6" />
-										<circle cx="81.08" cy="102.89" r="70.6" />
-										<circle cx="-129.41" cy="18.82" r="70.6" />
-									</svg>
-									<span class="cir-wordmark"><b>ci</b> router</span>
+									<span class="cir-wordmark" role="img" aria-label="CI Router"><svg class="cir-mark" viewBox="0 0 480 480" aria-hidden="true"><circle cx="291.13" cy="112.08" r="87.74" /><circle cx="325.29" cy="348.31" r="87.74" /><circle cx="103.62" cy="259.77" r="87.74" /></svg><span class="cir-wordmark-ci">CI</span><span class="cir-wordmark-low">router</span></span>
 									<span class="cir-live"><span class="dot"></span> Live</span>
 								</div>
 								<h3 id="cir-title" class="cir-title">Route your CI jobs to faster, cheaper compute providers.</h3>
@@ -418,12 +413,13 @@
 								</div>
 								<a href="https://ci-router.com/benchmarks" target="_blank" rel="noopener">Full benchmark</a>
 							</header>
+							<div class="cir-tabs" role="tablist" aria-label="Workload"><button type="button" role="tab" class="is-on" aria-selected="true" data-cir-lang="rust">Rust</button><button type="button" role="tab" aria-selected="false" data-cir-lang="ts">TypeScript</button></div>
 							<div class="cir-bench-card">
 								<div class="cir-bench-top">
-									<h5>Cost per job</h5>
-									<span class="cir-seg"><b>Cost</b><span>Time</span></span>
+									<h5 data-cir-title>Cost per job</h5>
+									<span class="cir-seg" role="group" aria-label="Metric"><button type="button" class="is-on" aria-pressed="true" data-cir-metric="cost">Cost</button><button type="button" aria-pressed="false" data-cir-metric="time">Time</button></span>
 								</div>
-								<ol class="cir-rows">
+								<ol class="cir-rows" data-cir-main>
 								<li><span class="cir-rank">01</span><strong>agents37</strong><em class="cir-via">Via CI Router</em><span class="cir-bar"><i style="--w:2%;--c:#4a90e2"></i></span><span class="cir-price">$0.0013</span><span class="cir-pill">56× cheaper</span></li>
 								<li><span class="cir-rank">02</span><strong>Orble</strong><em class="cir-via">Via CI Router</em><span class="cir-bar"><i style="--w:2%;--c:#d45aa8"></i></span><span class="cir-price">$0.0013</span><span class="cir-pill">55× cheaper</span></li>
 								<li><span class="cir-rank">03</span><strong>Munito</strong><em class="cir-via">Via CI Router</em><span class="cir-bar"><i style="--w:2%;--c:#a35ae0"></i></span><span class="cir-price">$0.0013</span><span class="cir-pill">53× cheaper</span></li>
@@ -432,7 +428,7 @@
 								<li><span class="cir-rank">06</span><strong>Styne</strong><em class="cir-via">Via CI Router</em><span class="cir-bar"><i style="--w:4%;--c:#2f9a5a"></i></span><span class="cir-price">$0.0028</span><span class="cir-pill">25× cheaper</span></li>
 								</ol>
 								<p class="cir-more"><span>View all providers</span></p>
-								<ol class="cir-rows cir-rows-ext">
+								<ol class="cir-rows cir-rows-ext" data-cir-ext>
 								<li><span class="cir-rank"></span><strong>Blacksmith</strong><em class="cir-via cir-ext">External</em><span class="cir-bar"><i style="--w:39%;--c:#4a9a56"></i></span><span class="cir-price">$0.0280</span><span class="cir-pill cir-pill-off"></span></li>
 								<li><span class="cir-rank"></span><strong>Namespace</strong><em class="cir-via cir-ext">External</em><span class="cir-bar"><i style="--w:50%;--c:#c4457f"></i></span><span class="cir-price">$0.0360</span><span class="cir-pill cir-pill-off"></span></li>
 								<li><span class="cir-rank"></span><strong>GitHub-hosted</strong><em class="cir-via cir-ext">External</em><span class="cir-bar"><i style="--w:100%;--c:#5b73b8"></i></span><span class="cir-price">$0.0720</span><span class="cir-pill cir-pill-off"></span></li>

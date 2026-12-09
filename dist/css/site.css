@@ -1091,6 +1091,31 @@ svg.fill path {
 	background: rgba(18, 214, 184, 0.08);
 }
 
+@font-face {
+	font-family: 'Briq Bricolage';
+	src: url('../fonts/bricolage-grotesque-latin.woff2') format('woff2');
+	font-weight: 200 800;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'CIR Mona Sans';
+	src: url('../fonts/mona-sans-latin.woff2') format('woff2-variations'), url('../fonts/mona-sans-latin.woff2') format('woff2');
+	font-weight: 200 900;
+	font-stretch: 75% 125%;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'CIR Inter';
+	src: url('../fonts/inter-latin.woff2') format('woff2-variations'), url('../fonts/inter-latin.woff2') format('woff2');
+	font-weight: 100 900;
+	font-style: normal;
+	font-display: swap;
+}
+
 /* ---------- Projects: briq ---------- */
 
 .briq {
@@ -1191,7 +1216,7 @@ svg.fill path {
 
 .briq-title {
 	margin: 0;
-	font-family: 'Bricolage Grotesque', var(--font-display);
+	font-family: 'Briq Bricolage', 'Bricolage Grotesque', var(--font-display);
 	font-size: clamp(38px, 4.2vw, 56px);
 	font-weight: 500;
 	line-height: 1.03;
@@ -1273,7 +1298,7 @@ svg.fill path {
 	padding: 0 14px;
 	background: #e2b45d;
 	color: #1c1a14;
-	font-family: 'Bricolage Grotesque', var(--font-display);
+	font-family: 'Briq Bricolage', 'Bricolage Grotesque', var(--font-display);
 	font-size: 26px;
 	letter-spacing: -0.03em;
 }
@@ -1502,7 +1527,7 @@ svg.fill path {
 .briq-features strong {
 	display: block;
 	margin-bottom: 8px;
-	font-family: 'Bricolage Grotesque', var(--font-display);
+	font-family: 'Briq Bricolage', 'Bricolage Grotesque', var(--font-display);
 	font-size: 20px;
 	font-weight: 600;
 	letter-spacing: -0.03em;
@@ -1574,14 +1599,14 @@ svg.fill path {
 	--cir-line: color-mix(in srgb, #f6f7f9 14%, transparent);
 	--cir-card: linear-gradient(150deg, color-mix(in srgb, #3490ae 12%, #252e3b) 0%, #252e3b 50%, color-mix(in srgb, #121922 22%, #252e3b) 100%);
 	position: relative;
-	margin-top: 24px;
+	margin-top: 72px;
 	overflow: hidden;
 	border-radius: 24px;
 	border: 1px solid rgba(255, 255, 255, 0.1);
 	background: radial-gradient(70% 60% at 100% 0%, color-mix(in srgb, #3490ae 20%, transparent), transparent 70%),
 		radial-gradient(60% 50% at 0% 100%, color-mix(in srgb, #ffcd30 6%, transparent), transparent 70%), #121922;
 	color: var(--cir-ink);
-	font-family: 'Inter', var(--font-body);
+	font-family: 'CIR Inter', 'Inter', var(--font-body);
 	box-shadow: 0 40px 80px -40px rgba(255, 198, 50, 0.25);
 }
 
@@ -1628,9 +1653,26 @@ svg.fill path {
 	margin-bottom: 28px;
 }
 
+.cir-wordmark {
+	display: inline-flex;
+	align-items: baseline;
+	font-family: 'CIR Mona Sans', 'Mona Sans', var(--font-display);
+	font-stretch: 122%;
+	font-weight: 900;
+	font-size: 23px;
+	letter-spacing: -0.015em;
+	line-height: 1;
+	white-space: nowrap;
+}
+
 .cir-mark {
-	width: 28px;
-	height: 28px;
+	flex: none;
+	width: 1.4em;
+	height: 1.4em;
+	margin: 0 0.2em -0.503em 0;
+	position: relative;
+	top: 0.35em;
+	overflow: visible;
 }
 
 .cir-mark circle {
@@ -1649,14 +1691,13 @@ svg.fill path {
 	fill: #ff5547;
 }
 
-.cir-wordmark {
-	font-size: 22px;
-	font-weight: 500;
-	letter-spacing: -0.02em;
+.cir-wordmark-ci {
+	margin-right: 0.2em;
 }
 
-.cir-wordmark b {
-	font-weight: 700;
+.cir-wordmark-low {
+	font-size: 1.391em;
+	font-weight: 310;
 }
 
 .cir-live {
@@ -1682,11 +1723,12 @@ svg.fill path {
 
 .cir-title {
 	margin: 0;
-	font-family: 'Mona Sans', 'Inter', var(--font-display);
-	font-size: clamp(30px, 4.2vw, 44px);
-	font-weight: 700;
+	font-family: 'CIR Mona Sans', 'Mona Sans', 'Inter', var(--font-display);
+	font-size: clamp(30px, 3.3vw, 42px);
+	font-weight: 750;
+	font-stretch: 105%;
 	line-height: 1.05;
-	letter-spacing: -0.035em;
+	letter-spacing: -0.02em;
 }
 
 .cir-lead {
@@ -1886,7 +1928,7 @@ svg.fill path {
 
 .cir-stat-k {
 	display: inline;
-	font-family: 'Mona Sans', 'Inter', var(--font-display);
+	font-family: 'CIR Mona Sans', 'Mona Sans', 'Inter', var(--font-display);
 	font-size: 52px;
 	font-weight: 700;
 	letter-spacing: -0.04em;
@@ -1926,7 +1968,7 @@ svg.fill path {
 
 .cir-bench-head h4 {
 	margin: 0;
-	font-family: 'Mona Sans', 'Inter', var(--font-display);
+	font-family: 'CIR Mona Sans', 'Mona Sans', 'Inter', var(--font-display);
 	font-size: clamp(26px, 3.4vw, 36px);
 	letter-spacing: -0.03em;
 }
@@ -1957,7 +1999,7 @@ svg.fill path {
 
 .cir-bench-top h5 {
 	margin: 0;
-	font-family: 'Mona Sans', 'Inter', var(--font-display);
+	font-family: 'CIR Mona Sans', 'Mona Sans', 'Inter', var(--font-display);
 	font-size: 22px;
 	letter-spacing: -0.02em;
 }
@@ -1971,16 +2013,51 @@ svg.fill path {
 	font-size: 13px;
 }
 
-.cir-seg b,
-.cir-seg span {
+.cir-seg button {
 	padding: 5px 14px;
+	border: 0;
 	border-radius: 7px;
+	background: transparent;
+	font: inherit;
 	font-weight: 500;
 	color: var(--cir-muted);
+	cursor: pointer;
 }
 
-.cir-seg b {
+.cir-seg button:hover {
+	color: var(--cir-ink);
+}
+
+.cir-seg button.is-on {
 	background: #11151c;
+	color: var(--cir-yellow);
+}
+
+.cir-tabs {
+	display: flex;
+	gap: 4px;
+	margin-bottom: 16px;
+	border-bottom: 1px solid var(--cir-line);
+}
+
+.cir-tabs button {
+	margin-bottom: -1px;
+	padding: 10px 16px;
+	border: 0;
+	border-bottom: 2px solid transparent;
+	background: transparent;
+	font: inherit;
+	font-weight: 500;
+	color: var(--cir-muted);
+	cursor: pointer;
+}
+
+.cir-tabs button:hover {
+	color: var(--cir-ink);
+}
+
+.cir-tabs button.is-on {
+	border-bottom-color: var(--cir-yellow);
 	color: var(--cir-yellow);
 }
 
@@ -2101,7 +2178,7 @@ svg.fill path {
 
 .cir-feats h4 {
 	margin: 0 0 8px;
-	font-family: 'Mona Sans', 'Inter', var(--font-display);
+	font-family: 'CIR Mona Sans', 'Mona Sans', 'Inter', var(--font-display);
 	font-size: 24px;
 	letter-spacing: -0.03em;
 	line-height: 1.15;
