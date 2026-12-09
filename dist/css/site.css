@@ -1094,15 +1094,15 @@ svg.fill path {
 /* ---------- Projects: briq ---------- */
 
 .briq {
-	--briq-ink: #f4f1ee;
-	--briq-muted: #a9b0c6;
+	--briq-ink: #edf3ff;
+	--briq-muted: #c5d3e5;
 	--briq-orange: #f06a3c;
-	--briq-line: rgba(255, 255, 255, 0.1);
+	--briq-line: rgba(255, 255, 255, 0.12);
 	position: relative;
 	overflow: hidden;
 	border-radius: 24px;
 	border: 1px solid rgba(255, 255, 255, 0.12);
-	background: linear-gradient(120deg, #161b2e 0%, #271f3d 55%, #3b2342 100%);
+	background: linear-gradient(45deg, color-mix(in oklab, #473a45 78%, #0d1322), color-mix(in oklab, #40304a 78%, #0d1322) 36%, color-mix(in oklab, #2d2358 78%, #0d1322) 62%, color-mix(in oklab, #1f2d5c 78%, #0d1322));
 	color: var(--briq-ink);
 	font-family: 'Instrument Sans', var(--font-body);
 	box-shadow: 0 40px 80px -40px rgba(240, 106, 60, 0.35);
@@ -1131,9 +1131,10 @@ svg.fill path {
 .briq-console,
 .briq-specs,
 .briq-features li {
-	background: rgba(18, 23, 40, 0.74);
-	border: 1px solid rgba(255, 255, 255, 0.12);
-	box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.7);
+	background: rgb(26 34 56 / 85%);
+	border: 1px solid rgb(255 255 255 / 12%);
+	border-top-color: rgb(255 255 255 / 34%);
+	box-shadow: inset 0 1px 0 rgb(255 255 255 / 34%), 0 14px 34px -20px rgb(0 0 0 / 60%);
 	backdrop-filter: blur(6px);
 	-webkit-backdrop-filter: blur(6px);
 }
@@ -1191,10 +1192,10 @@ svg.fill path {
 .briq-title {
 	margin: 0;
 	font-family: 'Bricolage Grotesque', var(--font-display);
-	font-size: clamp(34px, 5vw, 52px);
-	font-weight: 700;
-	line-height: 1.02;
-	letter-spacing: -0.035em;
+	font-size: clamp(38px, 4.2vw, 56px);
+	font-weight: 500;
+	line-height: 1.03;
+	letter-spacing: -0.045em;
 }
 
 .briq-lead {
@@ -1424,21 +1425,62 @@ svg.fill path {
 .briq-specs {
 	display: grid;
 	grid-template-columns: repeat(2, 1fr);
-	gap: 16px;
+	gap: 20px 16px;
 	margin: 24px 16px 0;
-	padding: 20px;
+	padding: 22px 20px;
 	list-style: none;
 	border-radius: 20px;
 }
 
+.briq-specs li {
+	--fact: #9dbfff;
+	display: grid;
+	grid-template-columns: 36px 1fr;
+	grid-template-rows: auto auto;
+	column-gap: 12px;
+	align-items: center;
+}
+
+.briq-specs li:nth-child(3n + 2) {
+	--fact: #edc57b;
+}
+
+.briq-specs li:nth-child(3n) {
+	--fact: #ffb294;
+}
+
+.briq-specs svg {
+	grid-row: 1 / 3;
+	width: 36px;
+	height: 36px;
+	padding: 7px;
+	border: 1px solid color-mix(in srgb, var(--fact) 24%, transparent);
+	border-radius: 9px;
+	background: color-mix(in srgb, var(--fact) 10%, transparent);
+	fill: none;
+	stroke: var(--fact);
+	stroke-width: 1.8;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.briq-specs svg path,
+.briq-specs svg rect,
+.briq-specs svg circle {
+	fill: none;
+	stroke: var(--fact);
+	stroke-width: 1.8;
+}
+
 .briq-specs strong {
-	display: block;
-	font-size: 16px;
-	font-weight: 600;
+	font-size: 18px;
+	font-weight: 500;
+	letter-spacing: -0.025em;
+	line-height: 1.2;
 }
 
 .briq-specs span {
-	font-size: 13px;
+	font-size: 12px;
 	color: var(--briq-muted);
 }
 
@@ -1461,8 +1503,9 @@ svg.fill path {
 	display: block;
 	margin-bottom: 8px;
 	font-family: 'Bricolage Grotesque', var(--font-display);
-	font-size: 19px;
-	letter-spacing: -0.02em;
+	font-size: 20px;
+	font-weight: 600;
+	letter-spacing: -0.03em;
 }
 
 .briq-features p {
@@ -1507,7 +1550,8 @@ svg.fill path {
 		padding: 48px 40px;
 	}
 	.briq-specs {
-		grid-template-columns: repeat(6, 1fr);
+		grid-template-columns: repeat(6, auto);
+		justify-content: space-between;
 		margin: 24px 32px 0;
 	}
 	.briq-features {
@@ -1522,22 +1566,22 @@ svg.fill path {
 /* ---------- Projects: ci-router ---------- */
 
 .cir {
-	--cir-ink: #f1f3f6;
-	--cir-muted: #98a1b3;
-	--cir-yellow: #ffc632;
-	--cir-green: #14bf72;
-	--cir-red: #ff5547;
-	--cir-line: rgba(255, 255, 255, 0.09);
-	--cir-card: #1d232e;
+	--cir-ink: #f6f7f9;
+	--cir-muted: color-mix(in srgb, #f6f7f9 70%, transparent);
+	--cir-yellow: #ffcd30;
+	--cir-green: #72d891;
+	--cir-red: #ffb4ab;
+	--cir-line: color-mix(in srgb, #f6f7f9 14%, transparent);
+	--cir-card: linear-gradient(150deg, color-mix(in srgb, #3490ae 12%, #252e3b) 0%, #252e3b 50%, color-mix(in srgb, #121922 22%, #252e3b) 100%);
 	position: relative;
 	margin-top: 24px;
 	overflow: hidden;
 	border-radius: 24px;
 	border: 1px solid rgba(255, 255, 255, 0.1);
-	background: radial-gradient(60% 50% at 100% 0%, rgba(255, 198, 50, 0.1), transparent 70%),
-		radial-gradient(50% 40% at 0% 100%, rgba(20, 191, 114, 0.08), transparent 70%), #151a23;
+	background: radial-gradient(70% 60% at 100% 0%, color-mix(in srgb, #3490ae 20%, transparent), transparent 70%),
+		radial-gradient(60% 50% at 0% 100%, color-mix(in srgb, #ffcd30 6%, transparent), transparent 70%), #121922;
 	color: var(--cir-ink);
-	font-family: 'Instrument Sans', var(--font-body);
+	font-family: 'Inter', var(--font-body);
 	box-shadow: 0 40px 80px -40px rgba(255, 198, 50, 0.25);
 }
 
@@ -1545,8 +1589,8 @@ svg.fill path {
 	content: '';
 	position: absolute;
 	inset: 0;
-	background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1.4px);
-	background-size: 14px 14px;
+	background-image: radial-gradient(color-mix(in srgb, #fff 11%, transparent) 0.85px, transparent 1.35px);
+	background-size: 11px 11px;
 	mask-image: linear-gradient(180deg, #000, transparent 60%);
 	-webkit-mask-image: linear-gradient(180deg, #000, transparent 60%);
 	pointer-events: none;
@@ -1569,7 +1613,7 @@ svg.fill path {
 .cir-feats > li {
 	background: var(--cir-card);
 	border: 1px solid var(--cir-line);
-	box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.7);
+	box-shadow: 0 14px 34px -20px rgba(0, 0, 0, 0.6);
 }
 
 .cir-copy {
@@ -1622,7 +1666,7 @@ svg.fill path {
 	padding: 3px 10px;
 	border-radius: 999px;
 	background: rgba(20, 191, 114, 0.16);
-	color: #6fe0a9;
+	color: #72d891;
 	font-family: 'IBM Plex Mono', var(--font-mono);
 	font-size: 11px;
 	text-transform: uppercase;
@@ -1638,7 +1682,7 @@ svg.fill path {
 
 .cir-title {
 	margin: 0;
-	font-family: 'Bricolage Grotesque', var(--font-display);
+	font-family: 'Mona Sans', 'Inter', var(--font-display);
 	font-size: clamp(30px, 4.2vw, 44px);
 	font-weight: 700;
 	line-height: 1.05;
@@ -1668,7 +1712,7 @@ svg.fill path {
 	padding: 0 20px;
 	border-radius: 8px;
 	background: var(--cir-yellow);
-	color: #1a1500;
+	color: #171d29;
 	font-weight: 600;
 	font-size: 15px;
 	box-shadow: 0 8px 24px -10px rgba(255, 198, 50, 0.7);
@@ -1708,57 +1752,33 @@ svg.fill path {
 	flex-direction: column;
 	justify-content: center;
 	gap: 16px;
-	min-height: 320px;
+	min-height: 380px;
 	padding: 16px 0;
+	overflow: hidden;
 }
 
-.cir-orb {
+.cir-orbs {
 	position: absolute;
-	border-radius: 50%;
-	opacity: 0.85;
-	-webkit-mask-image: radial-gradient(circle, #000 1.1px, transparent 1.7px);
-	mask-image: radial-gradient(circle, #000 1.1px, transparent 1.7px);
-	-webkit-mask-size: 7px 7px;
-	mask-size: 7px 7px;
+	top: -6%;
+	left: -8%;
+	width: 125%;
+	height: auto;
+	opacity: 0.95;
 	pointer-events: none;
-}
-
-.cir-orb-y {
-	width: 150px;
-	height: 150px;
-	top: 0;
-	right: 12%;
-	background: radial-gradient(circle at 35% 30%, #fff1b0, #ffc632 45%, #d58a10);
-}
-
-.cir-orb-r {
-	width: 90px;
-	height: 90px;
-	top: 44%;
-	left: 2%;
-	background: radial-gradient(circle at 35% 30%, #ffb0a8, #ff5547 50%, #b52a1e);
-}
-
-.cir-orb-g {
-	width: 120px;
-	height: 120px;
-	top: 36%;
-	right: 4%;
-	background: radial-gradient(circle at 35% 30%, #a6f5cf, #14bf72 50%, #0a7a47);
 }
 
 .cir-run,
 .cir-diff {
 	position: relative;
-	width: min(100%, 360px);
-	align-self: center;
+	width: min(100%, 330px);
+	align-self: flex-end;
 }
 
 .cir-run {
 	border-radius: 14px;
 	overflow: hidden;
 	font-size: 14px;
-	background: rgba(29, 35, 46, 0.92);
+	background: color-mix(in srgb, #252e3b 78%, transparent);
 	backdrop-filter: blur(6px);
 	-webkit-backdrop-filter: blur(6px);
 }
@@ -1807,7 +1827,7 @@ svg.fill path {
 	margin: 0;
 	padding: 14px 16px;
 	border-radius: 12px;
-	background: #0c1117;
+	background: #071f29;
 	border: 1px solid var(--cir-line);
 	font-family: 'IBM Plex Mono', var(--font-mono);
 	font-size: 12.5px;
@@ -1855,12 +1875,12 @@ svg.fill path {
 
 .cir-stat-k {
 	display: inline;
-	font-family: 'Bricolage Grotesque', var(--font-display);
+	font-family: 'Mona Sans', 'Inter', var(--font-display);
 	font-size: 52px;
 	font-weight: 700;
 	letter-spacing: -0.04em;
 	line-height: 1.1;
-	color: #6fe0a9;
+	color: #72d891;
 }
 
 .cir-stat-red .cir-stat-k {
@@ -1895,7 +1915,7 @@ svg.fill path {
 
 .cir-bench-head h4 {
 	margin: 0;
-	font-family: 'Bricolage Grotesque', var(--font-display);
+	font-family: 'Mona Sans', 'Inter', var(--font-display);
 	font-size: clamp(26px, 3.4vw, 36px);
 	letter-spacing: -0.03em;
 }
@@ -1926,7 +1946,7 @@ svg.fill path {
 
 .cir-bench-top h5 {
 	margin: 0;
-	font-family: 'Bricolage Grotesque', var(--font-display);
+	font-family: 'Mona Sans', 'Inter', var(--font-display);
 	font-size: 22px;
 	letter-spacing: -0.02em;
 }
@@ -2018,7 +2038,7 @@ svg.fill path {
 	border: 1px solid rgba(20, 191, 114, 0.5);
 	border-radius: 999px;
 	background: rgba(20, 191, 114, 0.12);
-	color: #6fe0a9;
+	color: #72d891;
 	font-size: 12px;
 	font-weight: 600;
 	white-space: nowrap;
@@ -2070,7 +2090,7 @@ svg.fill path {
 
 .cir-feats h4 {
 	margin: 0 0 8px;
-	font-family: 'Bricolage Grotesque', var(--font-display);
+	font-family: 'Mona Sans', 'Inter', var(--font-display);
 	font-size: 24px;
 	letter-spacing: -0.03em;
 	line-height: 1.15;
