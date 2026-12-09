@@ -1521,42 +1521,124 @@ svg.fill path {
 /* ---------- Projects: ci-router ---------- */
 
 .cir {
-	display: grid;
-	gap: 24px;
+	--cir-ink: #0d2b2b;
+	--cir-muted: #566766;
+	--cir-yellow: #ffc632;
+	--cir-green: #14bf72;
+	--cir-red: #ff5547;
+	--cir-line: rgba(13, 43, 43, 0.1);
+	position: relative;
 	margin-top: 24px;
-	padding: 32px 24px;
+	overflow: hidden;
 	border-radius: 24px;
-	border: 1px solid var(--border);
-	background: radial-gradient(120% 140% at 0% 0%, var(--teal-soft), transparent 60%), var(--bg-elev);
+	border: 1px solid rgba(255, 255, 255, 0.7);
+	background: radial-gradient(60% 80% at 100% 0%, rgba(255, 198, 50, 0.28), transparent 70%),
+		radial-gradient(50% 70% at 0% 100%, rgba(20, 191, 114, 0.18), transparent 70%), #e8e8e3;
+	color: var(--cir-ink);
+	font-family: 'Instrument Sans', var(--font-body);
+	box-shadow: 0 40px 80px -40px rgba(255, 198, 50, 0.35);
 }
 
-.cir-eyebrow {
-	margin: 0 0 12px;
-	font-family: var(--font-mono);
-	font-size: 12px;
-	color: var(--teal);
+.cir-main {
+	display: grid;
+	gap: 24px;
+	padding: 24px 16px 0;
+}
+
+.cir-copy,
+.cir-run,
+.cir-stats li {
+	background: rgba(255, 255, 255, 0.85);
+	border: 1px solid rgba(255, 255, 255, 0.95);
+	box-shadow: 0 10px 30px -18px rgba(13, 43, 43, 0.35);
+}
+
+.cir-copy {
+	padding: 32px 24px;
+	border-radius: 20px;
+}
+
+.cir-brand {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 28px;
+}
+
+.cir-mark {
+	width: 28px;
+	height: 28px;
+}
+
+.cir-mark circle {
+	stroke: none;
+}
+
+.cir-mark circle:nth-child(1) {
+	fill: #ffc632;
+}
+
+.cir-mark circle:nth-child(2) {
+	fill: #14bf72;
+}
+
+.cir-mark circle:nth-child(3) {
+	fill: #ff5547;
+}
+
+.cir-wordmark {
+	font-size: 22px;
+	font-weight: 500;
+	letter-spacing: -0.02em;
+}
+
+.cir-wordmark b {
+	font-weight: 700;
+}
+
+.cir-live {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 3px 10px;
+	border-radius: 999px;
+	background: rgba(20, 191, 114, 0.16);
+	color: #0c7a47;
+	font-family: 'IBM Plex Mono', var(--font-mono);
+	font-size: 11px;
 	text-transform: uppercase;
-	letter-spacing: 0.08em;
+	letter-spacing: 0.06em;
+}
+
+.cir-live .dot {
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: var(--cir-green);
 }
 
 .cir-title {
-	margin: 0 0 12px;
-	font-family: var(--font-display);
-	font-size: clamp(24px, 3.2vw, 34px);
-	line-height: 1.15;
+	margin: 0;
+	font-family: 'Bricolage Grotesque', var(--font-display);
+	font-size: clamp(30px, 4.4vw, 46px);
+	font-weight: 700;
+	line-height: 1.05;
+	letter-spacing: -0.035em;
 }
 
 .cir-lead {
-	margin: 0;
-	max-width: 52ch;
-	color: var(--text-muted);
+	margin: 18px 0 0;
+	max-width: 38ch;
+	font-size: 18px;
+	line-height: 1.55;
+	color: var(--cir-muted);
 }
 
-.cir-side {
+.cir-cta {
 	display: flex;
-	flex-direction: column;
-	align-items: flex-start;
-	gap: 12px;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin-top: 28px;
 }
 
 .cir-btn {
@@ -1566,36 +1648,190 @@ svg.fill path {
 	height: 46px;
 	padding: 0 20px;
 	border-radius: 8px;
-	background: var(--teal);
-	color: #04110f;
+	background: var(--cir-yellow);
+	color: var(--cir-ink);
 	font-weight: 600;
 	font-size: 15px;
+	box-shadow: 0 8px 20px -10px rgba(255, 198, 50, 0.9);
 	transition: transform 0.2s var(--ease);
 }
 
 .cir-btn svg {
 	width: 18px;
 	height: 18px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
 }
 
 .cir-btn:hover {
 	transform: translateY(-1px);
 }
 
-.cir-by {
-	font-family: var(--font-mono);
+.cir-btn-ghost {
+	background: #fff;
+	border: 1px solid var(--cir-line);
+	box-shadow: none;
+}
+
+.cir-visual {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 16px;
+}
+
+.cir-run {
+	border-radius: 16px;
+	overflow: hidden;
+	font-size: 14px;
+}
+
+.cir-run-head {
+	padding: 12px 18px;
+	border-bottom: 1px solid var(--cir-line);
+	font-family: 'IBM Plex Mono', var(--font-mono);
 	font-size: 12px;
-	color: var(--text-dim);
+	color: var(--cir-muted);
+}
+
+.cir-jobs {
+	margin: 0;
+	padding: 6px 0;
+	list-style: none;
+}
+
+.cir-jobs li {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 10px 18px;
+}
+
+.cir-jobs i {
+	width: 12px;
+	height: 12px;
+	border-radius: 50%;
+	background: var(--cir-green);
+	box-shadow: 0 0 0 4px rgba(20, 191, 114, 0.16);
+}
+
+.cir-jobs strong {
+	font-weight: 600;
+}
+
+.cir-jobs span {
+	margin-left: auto;
+	font-family: 'IBM Plex Mono', var(--font-mono);
+	font-size: 12px;
+	color: var(--cir-muted);
+}
+
+.cir-diff {
+	margin: 0;
+	padding: 16px 18px;
+	border-radius: 14px;
+	background: #0f1f1f;
+	font-family: 'IBM Plex Mono', var(--font-mono);
+	font-size: 13px;
+	line-height: 1.8;
+	overflow-x: auto;
+	white-space: pre;
+}
+
+.cir-diff .del {
+	color: #ff8f84;
+}
+
+.cir-diff .add {
+	color: #5ee0a0;
+}
+
+.cir-stats {
+	display: grid;
+	gap: 16px;
+	margin: 24px 16px 0;
+	padding: 0;
+	list-style: none;
+}
+
+.cir-stats li {
+	padding: 22px 24px;
+	border-radius: 20px;
+	border-top: 4px solid var(--cir-yellow);
+}
+
+.cir-stats li.cir-stat-green {
+	border-top-color: var(--cir-green);
+}
+
+.cir-stats li.cir-stat-red {
+	border-top-color: var(--cir-red);
+}
+
+.cir-stat-k {
+	display: block;
+	font-family: 'Bricolage Grotesque', var(--font-display);
+	font-size: 34px;
+	font-weight: 700;
+	letter-spacing: -0.03em;
+	line-height: 1.1;
+}
+
+.cir-stat-green .cir-stat-k {
+	color: #12803f;
+}
+
+.cir-stat-red .cir-stat-k {
+	color: #c4311f;
+}
+
+.cir-stats strong {
+	display: block;
+	margin-top: 2px;
+	font-size: 17px;
+}
+
+.cir-stats p {
+	margin: 8px 0 0;
+	font-size: 14.5px;
+	color: var(--cir-muted);
+}
+
+.cir-foot {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 24px;
+	padding: 20px 24px;
+	font-family: 'IBM Plex Mono', var(--font-mono);
+	font-size: 12px;
+	color: var(--cir-muted);
+}
+
+.cir-foot a:hover {
+	color: var(--cir-ink);
+}
+
+.cir-foot span {
+	margin-left: auto;
 }
 
 @media (min-width: 960px) {
-	.cir {
-		grid-template-columns: 1fr auto;
-		align-items: center;
-		padding: 40px 48px;
+	.cir-main {
+		grid-template-columns: 1fr 1fr;
+		padding: 32px 32px 0;
 	}
-	.cir-side {
-		align-items: flex-end;
+	.cir-copy {
+		padding: 48px 40px;
+	}
+	.cir-stats {
+		grid-template-columns: repeat(3, 1fr);
+		margin: 16px 32px 0;
+	}
+	.cir-foot {
+		padding: 20px 40px;
 	}
 }
 

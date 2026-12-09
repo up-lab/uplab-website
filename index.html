@@ -356,20 +356,67 @@
 					</article>
 
 					<article class="cir reveal" aria-labelledby="cir-title">
-						<div class="cir-copy">
-							<p class="cir-eyebrow">GitHub Actions runners</p>
-							<h3 id="cir-title" class="cir-title">Faster &amp; cheaper GitHub Actions.</h3>
-							<p class="cir-lead">
-								ci-router runs your GitHub Actions workflows faster and for less.
-							</p>
+						<div class="cir-main">
+							<div class="cir-copy">
+								<div class="cir-brand">
+									<svg class="cir-mark" viewBox="-240 -240 480 480" aria-hidden="true">
+										<circle cx="48.64" cy="-121.43" r="70.6" fill="#ffc632" />
+										<circle cx="81.08" cy="102.89" r="70.6" fill="#14bf72" />
+										<circle cx="-129.41" cy="18.82" r="70.6" fill="#ff5547" />
+									</svg>
+									<span class="cir-wordmark"><b>ci</b> router</span>
+									<span class="cir-live"><span class="dot"></span> Live</span>
+								</div>
+								<h3 id="cir-title" class="cir-title">Route your CI jobs to faster, cheaper compute.</h3>
+								<p class="cir-lead">Change one line. Every job lands on the fastest or cheapest provider.</p>
+								<div class="cir-cta">
+									<a class="cir-btn" href="https://app.ci-router.com/dashboard" target="_blank" rel="noopener">
+										Start routing
+										<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+									</a>
+									<a class="cir-btn cir-btn-ghost" href="https://ci-router.com/providers" target="_blank" rel="noopener">
+										Browse providers
+									</a>
+								</div>
+							</div>
+
+							<div class="cir-visual" aria-hidden="true">
+								<div class="cir-run">
+									<div class="cir-run-head"><span class="cir-gh">on: push</span></div>
+									<ul class="cir-jobs">
+										<li><i></i><strong>typecheck</strong><span>Boat</span></li>
+										<li><i></i><strong>lint</strong><span>Celesto</span></li>
+										<li><i></i><strong>build</strong><span>Depot</span></li>
+									</ul>
+								</div>
+								<pre class="cir-diff"><span class="del">- runs-on: ubuntu-latest</span>
+<span class="add">+ runs-on: ci-router</span></pre>
+							</div>
 						</div>
-						<div class="cir-side">
-							<a class="cir-btn" href="https://ci-router.com" target="_blank" rel="noopener">
-								Visit ci-router.com
-								<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-							</a>
-							<span class="cir-by">Built by Uplab</span>
-						</div>
+
+						<ul class="cir-stats">
+							<li class="cir-stat-yellow">
+								<span class="cir-stat-k">1 line</span>
+								<strong>to switch</strong>
+								<p>Replace the runner label in your workflow. Nothing else changes.</p>
+							</li>
+							<li class="cir-stat-green">
+								<span class="cir-stat-k">up to 56×</span>
+								<strong>cheaper</strong>
+								<p>agents37 vs GitHub-hosted, 4 vCPU.</p>
+							</li>
+							<li class="cir-stat-red">
+								<span class="cir-stat-k">up to 53%</span>
+								<strong>faster</strong>
+								<p>Munito vs GitHub-hosted, 4 vCPU.</p>
+							</li>
+						</ul>
+
+						<footer class="cir-foot">
+							<a href="https://ci-router.com" target="_blank" rel="noopener">ci-router.com</a>
+							<a href="https://ci-router.com/benchmarks" target="_blank" rel="noopener">Benchmarks</a>
+							<span>Built by Uplab</span>
+						</footer>
 					</article>
 				</div>
 			</section>
