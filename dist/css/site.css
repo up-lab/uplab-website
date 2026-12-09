@@ -1855,13 +1855,24 @@ svg.fill path {
 }
 
 .cir-stats li {
-	padding: 22px 24px;
+	position: relative;
+	overflow: hidden;
+	padding: 26px 24px 22px;
 	border-radius: 20px;
-	border-top: 4px solid var(--cir-green);
 }
 
-.cir-stats li.cir-stat-red {
-	border-top-color: var(--cir-red);
+.cir-stats li::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 4px;
+	background: var(--cir-green);
+}
+
+.cir-stats li.cir-stat-red::before {
+	background: #ff5547;
 }
 
 .cir-stat-up {
